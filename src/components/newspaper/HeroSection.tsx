@@ -26,9 +26,25 @@ const CharacterReveal = ({ text, delay = 0 }: { text: string; delay?: number }) 
   );
 };
 
-export const HeroSection = () => {
+export const HeroSection = ({ 
+  onReadMore, 
+  onArchive 
+}: { 
+  onReadMore?: () => void; 
+  onArchive?: () => void;
+}) => {
   const { splashes: splashes1, handleClick: handleClick1 } = InkSplash();
   const { splashes: splashes2, handleClick: handleClick2 } = InkSplash();
+
+  const handleReadMore = (e: React.MouseEvent) => {
+    handleClick1(e);
+    if (onReadMore) setTimeout(onReadMore, 600);
+  };
+
+  const handleArchive = (e: React.MouseEvent) => {
+    handleClick2(e);
+    if (onArchive) setTimeout(onArchive, 600);
+  };
 
   return (
     <section className="max-w-7xl mx-auto px-4 py-12 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 border-b-2 border-black">
@@ -72,7 +88,7 @@ export const HeroSection = () => {
           <motion.button 
             whileHover={{ scale: 1.05, rotate: -1 }}
             whileTap={{ scale: 0.95 }}
-            onClick={handleClick1}
+            onClick={handleReadMore}
             className="px-8 py-4 bg-black text-[#f4f1ea] text-lg font-bold uppercase tracking-widest flex items-center gap-2 hover:bg-black/90 transition-all relative overflow-hidden shadow-[4px_4px_0px_#dcd7c9,8px_8px_0px_#000]"
           >
             {splashes1.map(splash => (
@@ -84,7 +100,7 @@ export const HeroSection = () => {
           <motion.button 
             whileHover={{ scale: 1.05, rotate: 1 }}
             whileTap={{ scale: 0.95 }}
-            onClick={handleClick2}
+            onClick={handleArchive}
             className="px-8 py-4 border-2 border-black text-black text-lg font-bold uppercase tracking-widest hover:bg-black/5 transition-all relative overflow-hidden shadow-[4px_4px_0px_#dcd7c9]"
           >
             {splashes2.map(splash => (
