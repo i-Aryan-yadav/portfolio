@@ -129,7 +129,7 @@ export const HeroSection = ({
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.5 }}
-          className="relative lg:absolute lg:left-[70%] lg:top-24 lg:w-[28%] flex flex-col items-center justify-center p-8 border-4 border-double border-black bg-black/[0.03] grain-film h-auto z-40"
+          className="relative lg:absolute lg:right-0 lg:top-0 lg:w-[350px] flex flex-col items-center justify-center p-8 border-4 border-double border-black bg-black/[0.03] grain-film h-auto z-50 border-red-500"
         >
           <div className="absolute top-4 left-4 text-[10px] font-black uppercase tracking-widest opacity-30">Archive No. 2026-XJ</div>
           <div className="w-full aspect-[4/5] bg-[#dcd7c9] border-2 border-black relative overflow-hidden flex items-center justify-center shadow-2xl mb-8 group">
