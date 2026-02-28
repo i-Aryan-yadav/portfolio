@@ -78,21 +78,17 @@ export const EditorialSection = () => {
            <span className="text-sm font-black uppercase tracking-widest text-muted-foreground italic mb-2">Editorial Section</span>
         </div>
 
-        <div className="newspaper-column text-lg leading-relaxed text-justify mb-16">
-          <p className="drop-cap">
-            For over a decade, the pursuit of digital excellence has been the driving force behind every line of code written and every pixel placed. 
-            The journey began in the early days of the modern web, where experimentation was the norm and innovation was the only currency. 
-            Today, that same spirit continues to fuel the creation of robust, scalable, and visually stunning applications.
-          </p>
-          <p>
-            The philosophy is simple: build things that matter. Whether it's a high-performance e-commerce platform or a simple personal blog, the commitment to quality remains unwavering. 
-            The marriage of technical precision and artistic vision is what sets this work apart.
-          </p>
-          <p>
-            As we look towards the future, the lessons of the past remain more relevant than ever. The principles of good design—clarity, balance, and purpose—are timeless. 
-            By adhering to these principles, we can create digital experiences that are not only functional but also meaningful.
-          </p>
-        </div>
+          <div className="newspaper-column text-lg leading-relaxed text-justify mb-16">
+            <p className="drop-cap">
+              Aryan's work combines system design thinking with practical machine learning implementation. With experience in AI solution prototyping and data engineering architecture, he has built systems that process, analyze, and derive insights from structured and unstructured data.
+            </p>
+            <p>
+              He specializes in designing end-to-end data workflows — from ingestion and transformation to modeling and analytics — using modern cloud ecosystems and big data frameworks. His approach emphasizes scalability, performance optimization, and production readiness.
+            </p>
+            <p>
+              Bachelor’s Degree in Engineering with relevant coursework in Data Structures, Machine Learning, Cloud Computing, and Database Systems. Awarded Hardware Hackathon Winner and served as Team President in leadership roles.
+            </p>
+          </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12 pt-12 border-t-2 border-black border-dashed relative">
             {/* Interactive Editor's Desk Tools Decoration */}
