@@ -1,14 +1,34 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { NewspaperHeader } from "@/components/newspaper/NewspaperHeader";
 import { HeroSection } from "@/components/newspaper/HeroSection";
 import { ProjectCard } from "@/components/newspaper/ProjectCard";
 import { EditorialSection } from "@/components/newspaper/EditorialSection";
 import { SubscriptionSection } from "@/components/newspaper/SubscriptionSection";
 import { Clock, History, LayoutGrid, FileText } from "lucide-react";
+import { useState, useEffect } from "react";
 
 export default function Home() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
+
+  const [currentTime, setCurrentTime] = useState("12:00 EST");
+  
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      setCurrentTime(now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false }) + " EST");
+    };
+    updateTime();
+    const interval = setInterval(updateTime, 60000);
+    return () => clearInterval(interval);
+  }, []);
+
   const projects = [
     {
       title: "The Aether Project",
@@ -34,25 +54,40 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen selection:bg-black selection:text-[#f4f1ea]">
+    <div className="min-h-screen selection:bg-black selection:text-[#f4f1ea] scroll-smooth">
+      {/* Scroll Progress Bar */}
+      <motion.div 
+        className="fixed top-0 left-0 right-0 h-1 bg-black z-50 origin-left" 
+        style={{ scaleX }} 
+      />
+
       <div className="max-w-7xl mx-auto md:p-4 lg:p-8">
-        <div className="newspaper-border bg-background p-4 md:p-8 relative overflow-hidden">
+        <motion.div 
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="newspaper-border bg-background p-4 md:p-8 relative overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.1)]"
+        >
           <NewspaperHeader />
           
           <main>
             <HeroSection />
 
             {/* Category Navigation */}
-            <nav className="max-w-7xl mx-auto px-4 py-8 border-b-2 border-black flex flex-wrap justify-between items-center gap-8">
-               <div className="flex gap-12 overflow-x-auto no-scrollbar pb-2 md:pb-0">
+            <nav className="max-w-7xl mx-auto px-4 py-8 border-b-2 border-black flex flex-wrap justify-between items-center gap-8 bg-background sticky top-0 z-30 shadow-sm md:shadow-none">
+               <div className="flex gap-8 md:gap-12 overflow-x-auto no-scrollbar pb-2 md:pb-0">
                   {['Technology', 'Projects', 'Research', 'Archives', 'Editorial'].map((item, idx) => (
-                    <button key={item} className="text-xl font-black uppercase tracking-widest hover:italic transition-all flex items-center gap-2 group whitespace-nowrap">
-                       <span className="text-xs opacity-30">{idx + 1}.</span> {item}
-                    </button>
+                    <motion.button 
+                      key={item} 
+                      whileHover={{ scale: 1.1, x: 5 }}
+                      className="text-xl font-black uppercase tracking-widest hover:italic transition-all flex items-center gap-2 group whitespace-nowrap ink-bleed"
+                    >
+                       <span className="text-[10px] opacity-30 group-hover:opacity-100 group-hover:text-red-900">{idx + 1}.</span> {item}
+                    </motion.button>
                   ))}
                </div>
-               <div className="hidden lg:flex items-center gap-4 text-sm font-bold uppercase tracking-widest border-l-2 border-black pl-8">
-                  <Clock size={16} /> Latest Edition: 14:32 EST
+               <div className="hidden lg:flex items-center gap-4 text-xs font-black uppercase tracking-[0.2em] border-l-2 border-black pl-8 italic">
+                  <Clock size={16} className="text-red-900" /> Latest Edition: {currentTime}
                </div>
             </nav>
 
@@ -66,15 +101,20 @@ export default function Home() {
             </section>
 
             {/* Archive / Timeline Section */}
-            <section className="max-w-7xl mx-auto px-4 py-24 border-b-2 border-black">
-               <div className="flex justify-between items-end border-b-2 border-black pb-4 mb-16">
-                  <h2 className="text-5xl md:text-8xl font-black uppercase ink-bleed leading-[0.8]">
-                    Historical <br /> <span className="italic font-serif normal-case">Archives</span>
-                  </h2>
-                  <History className="w-16 h-16 opacity-20" />
+            <section className="max-w-7xl mx-auto px-4 py-24 border-b-2 border-black relative overflow-hidden">
+               {/* Decorative background number */}
+               <div className="absolute top-10 right-10 text-[20vw] font-black opacity-[0.03] select-none pointer-events-none">
+                 1920
                </div>
 
-               <div className="space-y-16">
+               <div className="flex justify-between items-end border-b-2 border-black pb-6 mb-16">
+                  <h2 className="text-5xl md:text-8xl font-black uppercase ink-bleed leading-[0.8] tracking-tighter">
+                    Historical <br /> <span className="italic font-serif normal-case lowercase first-letter:uppercase">archives</span>
+                  </h2>
+                  <History className="w-16 h-16 opacity-10 animate-spin-slow" />
+               </div>
+
+               <div className="space-y-12">
                   {[
                     { year: "1926", event: "The Great Refactoring", detail: "A monumental shift in code organization that paved the way for modern microservices." },
                     { year: "1924", event: "Establishment of the Gazette", detail: "First publication of technical documentation that would become the industry standard." },
@@ -82,18 +122,23 @@ export default function Home() {
                   ].map((item, idx) => (
                     <motion.div 
                       key={idx}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 0, x: -50 }}
                       whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: idx * 0.2 }}
-                      className="flex flex-col md:flex-row gap-8 items-start group cursor-default"
+                      viewport={{ once: true, margin: "-100px" }}
+                      transition={{ duration: 0.8, delay: idx * 0.2 }}
+                      className="flex flex-col md:flex-row gap-8 items-start group cursor-default border-b border-black/10 pb-12 last:border-0"
                     >
-                      <div className="text-6xl md:text-8xl font-black opacity-20 group-hover:opacity-100 transition-opacity duration-500 ink-bleed min-w-[200px]">
+                      <div className="text-7xl md:text-9xl font-black opacity-10 group-hover:opacity-100 group-hover:text-red-900/20 transition-all duration-700 ink-bleed min-w-[200px] leading-none">
                         {item.year}
                       </div>
-                      <div className="flex flex-col pt-4 md:pt-8 border-t border-black/20 w-full group-hover:border-black transition-colors duration-500">
-                        <h4 className="text-2xl font-black uppercase tracking-tight mb-2">{item.event}</h4>
-                        <p className="text-lg font-serif italic text-muted-foreground">{item.detail}</p>
+                      <div className="flex flex-col pt-4 md:pt-6 w-full">
+                        <div className="flex items-center gap-4 mb-4">
+                          <div className="h-px flex-grow bg-black/10 group-hover:bg-black transition-colors"></div>
+                          <h4 className="text-2xl font-black uppercase tracking-widest">{item.event}</h4>
+                        </div>
+                        <p className="text-xl font-serif italic text-muted-foreground group-hover:text-black transition-colors leading-relaxed text-justify md:max-w-2xl">
+                          "{item.detail}"
+                        </p>
                       </div>
                     </motion.div>
                   ))}
@@ -105,22 +150,35 @@ export default function Home() {
             <SubscriptionSection />
           </main>
 
-          <footer className="max-w-7xl mx-auto px-4 py-12 flex flex-col md:flex-row justify-between items-center gap-8 text-xs font-black uppercase tracking-[0.3em]">
-             <div className="flex items-center gap-4">
-                <LayoutGrid size={16} /> Navigation
-                <FileText size={16} /> Sitemap
+          <footer className="max-w-7xl mx-auto px-4 py-16 flex flex-col md:flex-row justify-between items-center gap-12 text-[10px] font-black uppercase tracking-[0.4em]">
+             <div className="flex items-center gap-8">
+                <motion.span whileHover={{ scale: 1.1, color: "#991b1b" }} className="cursor-pointer flex items-center gap-2"><LayoutGrid size={14} /> Navigation</motion.span>
+                <motion.span whileHover={{ scale: 1.1, color: "#991b1b" }} className="cursor-pointer flex items-center gap-2"><FileText size={14} /> Sitemap</motion.span>
              </div>
-             <div>
-                Printed in the Cloud — 2026 Edition
+             
+             <div className="flex flex-col items-center gap-2">
+                <div className="h-px w-32 bg-black/20"></div>
+                <span>Printed in the Cloud — 2026 Edition</span>
+                <div className="h-px w-32 bg-black/20"></div>
              </div>
-             <div className="flex gap-8">
-                <span>Facebook</span>
-                <span>Twitter</span>
-                <span>Instagram</span>
+
+             <div className="flex gap-10">
+                {['Facebook', 'Twitter', 'Instagram'].map(social => (
+                  <motion.span 
+                    key={social} 
+                    whileHover={{ y: -5, color: "#991b1b" }} 
+                    className="cursor-pointer hover:underline decoration-2 underline-offset-8"
+                  >
+                    {social}
+                  </motion.span>
+                ))}
              </div>
           </footer>
-        </div>
+        </motion.div>
       </div>
+      
+      {/* Global Grain Overlay Enhancement */}
+      <div className="fixed inset-0 pointer-events-none z-[100] opacity-[0.03] contrast-150 brightness-110 grain-film"></div>
     </div>
   );
 }
