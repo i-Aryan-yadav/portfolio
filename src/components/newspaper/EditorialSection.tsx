@@ -42,8 +42,7 @@ export const EditorialSection = () => {
         </div>
 
         <div className="text-center italic font-serif text-lg mb-8 leading-relaxed opacity-80">
-          "The digital frontier is the new canvas for the creative spirit. We strive to create experiences that transcend the ordinary, 
-          merging the wisdom of the past with the possibilities of tomorrow."
+          "Currently focused on advanced data pipeline architecture, applied NLP systems, and cloud-based analytics infrastructure. Open to full-time opportunities, internships, and research collaborations."
         </div>
 
         <div 
