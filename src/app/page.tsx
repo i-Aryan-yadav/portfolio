@@ -88,10 +88,15 @@ export default function Home() {
             animate={{ 
               x: mousePos.x - 8, 
               y: mousePos.y - 8,
-              scale: [1, 1.5, 1],
-              rotate: [0, 45, 0]
+              scale: [1, 1.2, 1],
+              rotate: [0, 90, 0]
             }}
-            transition={{ type: "spring", stiffness: 250, damping: 20, mass: 0.5 }}
+            transition={{ 
+              x: { type: "spring", stiffness: 250, damping: 20, mass: 0.5 },
+              y: { type: "spring", stiffness: 250, damping: 20, mass: 0.5 },
+              scale: { duration: 1, repeat: Infinity },
+              rotate: { duration: 2, repeat: Infinity }
+            }}
           />
           <motion.div 
             className="fixed w-8 h-8 border border-black/20 rounded-full pointer-events-none z-[998] hidden md:block"
