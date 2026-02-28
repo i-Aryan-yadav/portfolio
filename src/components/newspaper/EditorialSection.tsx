@@ -33,11 +33,11 @@ export const EditorialSection = () => {
           </h3>
           
             <div className="w-full aspect-[4/5] bg-[#dcd7c9] border-2 border-black relative overflow-hidden flex items-center justify-center grayscale contrast-125 mb-10 shadow-2xl">
-              <img 
-                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/33640928-cccb-4d9f-bbe6-47ed9714aea4/IMG_0496-1772275468198.png?width=800&height=1000&resize=contain" 
-                alt="Aryan Yadav" 
-                className="w-full h-full object-cover grayscale sepia brightness-90 contrast-125 transition-transform duration-1000 hover:scale-110"
-              />
+                <img 
+                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/33640928-cccb-4d9f-bbe6-47ed9714aea4/IMG_0498-1772276054487.png?width=800&height=1000&resize=contain" 
+                  alt="Aryan Yadav" 
+                  className="w-full h-full object-cover grayscale sepia brightness-90 contrast-125 transition-transform duration-1000 hover:scale-110"
+                />
               <div className="absolute inset-0 bg-black/10 mix-blend-overlay"></div>
             </div>
 
