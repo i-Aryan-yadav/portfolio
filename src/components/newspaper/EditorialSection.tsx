@@ -32,14 +32,14 @@ export const EditorialSection = () => {
             The Editor's Note
           </h3>
           
-          <div className="w-full aspect-[4/5] bg-[#dcd7c9] border-2 border-black relative overflow-hidden flex items-center justify-center grayscale contrast-125 mb-10 shadow-2xl">
-            <img 
-              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=800" 
-              alt="The Creator" 
-              className="w-full h-full object-cover grayscale sepia brightness-90 contrast-125 transition-transform duration-1000 hover:scale-110"
-            />
-            <div className="absolute inset-0 bg-black/10 mix-blend-overlay"></div>
-          </div>
+            <div className="w-full aspect-[4/5] bg-[#dcd7c9] border-2 border-black relative overflow-hidden flex items-center justify-center grayscale contrast-125 mb-10 shadow-2xl">
+              <img 
+                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/33640928-cccb-4d9f-bbe6-47ed9714aea4/IMG_0496-1772275468198.png?width=800&height=1000&resize=contain" 
+                alt="Aryan Yadav" 
+                className="w-full h-full object-cover grayscale sepia brightness-90 contrast-125 transition-transform duration-1000 hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-black/10 mix-blend-overlay"></div>
+            </div>
 
           <div className="text-center italic font-serif text-lg md:text-xl mb-10 leading-relaxed opacity-70">
             "Currently focused on advanced data pipeline architecture, applied NLP systems, and cloud-based analytics infrastructure. Open to full-time opportunities, internships, and research collaborations."
