@@ -2,8 +2,12 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { InkSplash } from "@/hooks/use-ink-splash";
 
 export const HeroSection = () => {
+  const { splashes: splashes1, handleClick: handleClick1 } = InkSplash();
+  const { splashes: splashes2, handleClick: handleClick2 } = InkSplash();
+
   return (
     <section className="max-w-7xl mx-auto px-4 py-12 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 border-b-2 border-black">
       <div className="lg:col-span-8 flex flex-col space-y-8">
@@ -34,16 +38,25 @@ export const HeroSection = () => {
           <motion.button 
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="px-8 py-4 bg-black text-[#f4f1ea] text-lg font-bold uppercase tracking-widest flex items-center gap-2 hover:bg-black/90 transition-colors"
+            onClick={handleClick1}
+            className="px-8 py-4 bg-black text-[#f4f1ea] text-lg font-bold uppercase tracking-widest flex items-center gap-2 hover:bg-black/90 transition-colors relative overflow-hidden"
           >
-            Read More <ArrowRight size={20} />
+            {splashes1.map(splash => (
+              <span key={splash.id} className="ink-splash bg-[#f4f1ea]" style={{ left: splash.x, top: splash.y, width: '20px', height: '20px' }} />
+            ))}
+            <span className="relative z-10 flex items-center gap-2">Read More <ArrowRight size={20} /></span>
           </motion.button>
+          
           <motion.button 
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="px-8 py-4 border-2 border-black text-black text-lg font-bold uppercase tracking-widest hover:bg-black/5 transition-colors"
+            onClick={handleClick2}
+            className="px-8 py-4 border-2 border-black text-black text-lg font-bold uppercase tracking-widest hover:bg-black/5 transition-colors relative overflow-hidden"
           >
-            Archive
+            {splashes2.map(splash => (
+              <span key={splash.id} className="ink-splash" style={{ left: splash.x, top: splash.y, width: '20px', height: '20px' }} />
+            ))}
+            <span className="relative z-10">Archive</span>
           </motion.button>
         </div>
       </div>
