@@ -145,7 +145,7 @@ export default function Home() {
                  <div id="research" className="scroll-mt-10"></div>
                  {/* Decorative background number */}
                  <div className="absolute top-10 right-10 text-[20vw] font-black opacity-[0.03] select-none pointer-events-none">
-                   1920
+                   2026
                  </div>
 
                <div className="flex justify-between items-end border-b-2 border-black pb-6 mb-16">
