@@ -2,8 +2,11 @@
 
 import { motion } from "framer-motion";
 import { Mail, ArrowRight } from "lucide-react";
+import { InkSplash } from "@/hooks/use-ink-splash";
 
 export const SubscriptionSection = () => {
+  const { splashes, handleClick } = InkSplash();
+
   return (
     <footer className="max-w-7xl mx-auto px-4 py-24 border-b-2 border-black bg-black text-[#f4f1ea] relative overflow-hidden flex flex-col items-center justify-center grain-film">
       <motion.div 
@@ -25,7 +28,10 @@ export const SubscriptionSection = () => {
           "Join over 5,000 digital artisans and receive the latest insights directly to your telegraph."
         </p>
 
-        <form className="flex flex-col md:flex-row gap-4 items-center justify-center w-full mt-12 group">
+        <form 
+          onSubmit={(e) => e.preventDefault()}
+          className="flex flex-col md:flex-row gap-4 items-center justify-center w-full mt-12 group"
+        >
           <input 
             type="email" 
             placeholder="Enter Your Email Address" 
@@ -33,9 +39,13 @@ export const SubscriptionSection = () => {
           />
           <button 
             type="submit" 
-            className="w-full md:w-max px-12 py-4 bg-[#f4f1ea] text-black text-xl font-black uppercase tracking-widest hover:bg-[#f4f1ea]/90 transition-all flex items-center justify-center gap-2 group-hover:translate-x-1"
+            onClick={handleClick}
+            className="w-full md:w-max px-12 py-4 bg-[#f4f1ea] text-black text-xl font-black uppercase tracking-widest hover:bg-[#f4f1ea]/90 transition-all flex items-center justify-center gap-2 group-hover:translate-x-1 relative overflow-hidden"
           >
-            Dispatch <ArrowRight className="w-6 h-6" />
+            {splashes.map(splash => (
+              <span key={splash.id} className="ink-splash bg-black" style={{ left: splash.x, top: splash.y, width: '20px', height: '20px' }} />
+            ))}
+            <span className="relative z-10 flex items-center gap-2">Dispatch <ArrowRight className="w-6 h-6" /></span>
           </button>
         </form>
 
