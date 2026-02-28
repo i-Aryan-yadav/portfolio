@@ -4,6 +4,28 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { InkSplash } from "@/hooks/use-ink-splash";
 
+const CharacterReveal = ({ text, delay = 0 }: { text: string; delay?: number }) => {
+  return (
+    <span className="inline-block">
+      {text.split("").map((char, i) => (
+        <motion.span
+          key={i}
+          initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ 
+            duration: 0.1, 
+            delay: delay + i * 0.03,
+            ease: "easeOut"
+          }}
+          className="inline-block"
+        >
+          {char === " " ? "\u00A0" : char}
+        </motion.span>
+      ))}
+    </span>
+  );
+};
+
 export const HeroSection = () => {
   const { splashes: splashes1, handleClick: handleClick1 } = InkSplash();
   const { splashes: splashes2, handleClick: handleClick2 } = InkSplash();
@@ -11,28 +33,28 @@ export const HeroSection = () => {
   return (
     <section className="max-w-7xl mx-auto px-4 py-12 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 border-b-2 border-black">
       <div className="lg:col-span-8 flex flex-col space-y-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <span className="text-sm font-bold uppercase tracking-widest text-muted-foreground border-b border-black/30 pb-1">Special Edition: Front Page News</span>
+        <div>
+          <motion.span 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="text-sm font-bold uppercase tracking-[0.3em] text-muted-foreground border-b border-black/30 pb-1"
+          >
+            Special Edition: Front Page News
+          </motion.span>
+          
           <h2 className="text-5xl md:text-8xl font-black mt-4 leading-[0.9] ink-bleed tracking-tight uppercase">
-            {["A New Standard", "for Modern", "Digital Design"].map((line, i) => (
-              <motion.span 
-                key={i} 
-                className="block"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.5 + i * 0.2 }}
-              >
-                {line === "Digital Design" ? (
-                  <span className="italic font-serif normal-case">Digital Design</span>
-                ) : line}
-              </motion.span>
-            ))}
+            <span className="block overflow-hidden">
+              <CharacterReveal text="A NEW STANDARD" delay={0.5} />
+            </span>
+            <span className="block overflow-hidden">
+              <CharacterReveal text="FOR MODERN" delay={1} />
+            </span>
+            <span className="block overflow-hidden italic font-serif normal-case lowercase first-letter:uppercase">
+              <CharacterReveal text="digital design" delay={1.5} />
+            </span>
           </h2>
-        </motion.div>
+        </div>
 
         <div className="newspaper-column text-lg md:text-xl leading-relaxed text-justify mt-8">
           <p className="drop-cap">
@@ -48,10 +70,10 @@ export const HeroSection = () => {
 
         <div className="flex flex-wrap gap-6 pt-8 border-t border-black/10">
           <motion.button 
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.05, rotate: -1 }}
             whileTap={{ scale: 0.95 }}
             onClick={handleClick1}
-            className="px-8 py-4 bg-black text-[#f4f1ea] text-lg font-bold uppercase tracking-widest flex items-center gap-2 hover:bg-black/90 transition-colors relative overflow-hidden"
+            className="px-8 py-4 bg-black text-[#f4f1ea] text-lg font-bold uppercase tracking-widest flex items-center gap-2 hover:bg-black/90 transition-all relative overflow-hidden shadow-[4px_4px_0px_#dcd7c9,8px_8px_0px_#000]"
           >
             {splashes1.map(splash => (
               <span key={splash.id} className="ink-splash bg-[#f4f1ea]" style={{ left: splash.x, top: splash.y, width: '20px', height: '20px' }} />
@@ -60,10 +82,10 @@ export const HeroSection = () => {
           </motion.button>
           
           <motion.button 
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.05, rotate: 1 }}
             whileTap={{ scale: 0.95 }}
             onClick={handleClick2}
-            className="px-8 py-4 border-2 border-black text-black text-lg font-bold uppercase tracking-widest hover:bg-black/5 transition-colors relative overflow-hidden"
+            className="px-8 py-4 border-2 border-black text-black text-lg font-bold uppercase tracking-widest hover:bg-black/5 transition-all relative overflow-hidden shadow-[4px_4px_0px_#dcd7c9]"
           >
             {splashes2.map(splash => (
               <span key={splash.id} className="ink-splash" style={{ left: splash.x, top: splash.y, width: '20px', height: '20px' }} />
@@ -77,10 +99,10 @@ export const HeroSection = () => {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1, delay: 0.5 }}
-        className="lg:col-span-4 flex flex-col items-center justify-center relative p-6 border-4 border-double border-black bg-black/5"
+        className="lg:col-span-4 flex flex-col items-center justify-center relative p-6 border-4 border-double border-black bg-black/5 grain-film"
       >
         <div className="absolute top-4 left-4 text-xs font-black uppercase tracking-widest opacity-30">Archive No. 1926</div>
-        <div className="w-full aspect-square bg-[#dcd7c9] border-2 border-black relative overflow-hidden flex items-center justify-center">
+        <div className="w-full aspect-square bg-[#dcd7c9] border-2 border-black relative overflow-hidden flex items-center justify-center shadow-xl">
             <div className="absolute inset-0 bg-black opacity-10 mix-blend-overlay"></div>
             <img 
               src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800" 
