@@ -47,7 +47,7 @@ export const HeroSection = ({
   };
 
     return (
-      <section className="max-w-7xl mx-auto px-4 py-12 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 border-b-2 border-black">
+      <section className="max-w-7xl mx-auto px-4 py-12 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 border-b-2 border-black relative">
         <div className="lg:col-span-8 flex flex-col space-y-10 md:space-y-14">
           <div>
             <motion.span 
