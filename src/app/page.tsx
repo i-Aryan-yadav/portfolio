@@ -122,7 +122,7 @@ export default function Home() {
 
               {/* Featured Projects Grid */}
               <section id="technology" className="max-w-7xl mx-auto border-b-2 border-black scroll-mt-24">
-                 <div className="grid grid-cols-1 md:grid-cols-3">
+                 <div id="projects" className="grid grid-cols-1 md:grid-cols-3 scroll-mt-24">
                     {projects.map((project, idx) => (
                       <ProjectCard key={idx} {...project} />
                     ))}
@@ -131,10 +131,11 @@ export default function Home() {
 
               {/* Archive / Timeline Section */}
               <section id="archives" className="max-w-7xl mx-auto px-4 py-24 border-b-2 border-black relative overflow-hidden scroll-mt-10">
-               {/* Decorative background number */}
-               <div className="absolute top-10 right-10 text-[20vw] font-black opacity-[0.03] select-none pointer-events-none">
-                 1920
-               </div>
+                 <div id="research" className="scroll-mt-10"></div>
+                 {/* Decorative background number */}
+                 <div className="absolute top-10 right-10 text-[20vw] font-black opacity-[0.03] select-none pointer-events-none">
+                   1920
+                 </div>
 
                <div className="flex justify-between items-end border-b-2 border-black pb-6 mb-16">
                   <h2 className="text-5xl md:text-8xl font-black uppercase ink-bleed leading-[0.8] tracking-tighter">
