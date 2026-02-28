@@ -59,30 +59,44 @@ export const HeroSection = ({
             Special Edition: Front Page News
           </motion.span>
           
-          <h2 className="text-5xl md:text-8xl font-black mt-4 leading-[0.9] ink-bleed tracking-tight uppercase">
-            <span className="block overflow-hidden">
-              <CharacterReveal text="A NEW STANDARD" delay={0.5} />
-            </span>
-            <span className="block overflow-hidden">
-              <CharacterReveal text="FOR MODERN" delay={1} />
-            </span>
-            <span className="block overflow-hidden italic font-serif normal-case lowercase first-letter:uppercase">
-              <CharacterReveal text="digital design" delay={1.5} />
-            </span>
-          </h2>
-        </div>
+            <h2 className="text-5xl md:text-8xl font-black mt-4 leading-[0.9] ink-bleed tracking-tight uppercase">
+              <span className="block overflow-hidden">
+                <CharacterReveal text="Engineering" delay={0.5} />
+              </span>
+              <span className="block overflow-hidden">
+                <CharacterReveal text="Intelligence" delay={1} />
+              </span>
+              <span className="block overflow-hidden italic font-serif normal-case lowercase first-letter:uppercase">
+                <CharacterReveal text="Building Scalable Systems" delay={1.5} />
+              </span>
+            </h2>
+          </div>
 
-        <div className="newspaper-column text-lg md:text-xl leading-relaxed text-justify mt-8">
-          <p className="drop-cap">
-            In the ever-evolving landscape of software engineering and digital craftsmanship, a singular focus on quality and elegance has emerged. 
-            This portfolio chronicles the achievements of a dedicated creator, blending 1920s vintage aesthetics with 2020s technological prowess.
-            Each project documented within these columns represents a milestone in technical mastery and visual refinement.
-          </p>
-          <p>
-            The transition from legacy systems to modern, high-performance web applications requires more than just code; it requires a vision that spans decades of design history.
-            By revisiting the golden age of print, we find inspiration for the next generation of user interfaces.
-          </p>
-        </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-black uppercase tracking-[0.2em] italic border-b border-black pb-4">
+             {['AI Systems', 'Data Engineering', 'Cloud Architecture', 'Machine Learning'].map((domain, i) => (
+               <motion.span 
+                 key={domain}
+                 initial={{ opacity: 0 }}
+                 animate={{ opacity: 1 }}
+                 transition={{ delay: 2 + i * 0.2 }}
+                 className="flex items-center gap-2"
+               >
+                 {i > 0 && <span className="text-red-900">•</span>} {domain}
+               </motion.span>
+             ))}
+          </div>
+
+          <div className="newspaper-column text-lg md:text-xl leading-relaxed text-justify mt-8">
+            <p className="drop-cap">
+              Aryan Yadav is a Data Engineer and AI Developer focused on building scalable data pipelines, intelligent ML systems, and cloud-native architectures. Based in Hyderabad, India, he works at the intersection of artificial intelligence, distributed data processing, and real-world problem solving.
+            </p>
+            <p>
+              He specializes in designing end-to-end data workflows — from ingestion and transformation to modeling and analytics — using modern cloud ecosystems and big data frameworks. His work combines system design thinking with practical machine learning implementation.
+            </p>
+            <p>
+              With experience in AI solution prototyping and data engineering architecture, he has built systems that process, analyze, and derive insights from structured and unstructured data. His approach emphasizes scalability, performance optimization, and production readiness.
+            </p>
+          </div>
 
         <div className="flex flex-wrap gap-6 pt-8 border-t border-black/10">
           <motion.button 
