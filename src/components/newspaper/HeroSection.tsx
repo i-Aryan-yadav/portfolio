@@ -47,8 +47,8 @@ export const HeroSection = ({
   };
 
     return (
-      <section className="max-w-7xl mx-auto px-4 py-12 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 border-b-2 border-black relative">
-        <div className="lg:col-span-8 flex flex-col space-y-10 md:space-y-14">
+      <section className="max-w-7xl mx-auto px-4 py-12 md:py-24 flex flex-col lg:flex-row gap-12 lg:gap-20 border-b-2 border-black relative min-h-[600px]">
+        <div className="lg:w-2/3 flex flex-col space-y-10 md:space-y-14">
           <div>
             <motion.span 
               initial={{ opacity: 0 }}
@@ -129,7 +129,7 @@ export const HeroSection = ({
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.5 }}
-          className="relative lg:absolute lg:right-0 lg:top-0 lg:w-[350px] flex flex-col items-center justify-center p-8 border-4 border-double border-black bg-black/[0.03] grain-film h-auto z-50 border-red-500"
+          className="relative lg:absolute lg:right-4 lg:top-24 lg:w-[300px] flex flex-col items-center justify-center p-8 border-4 border-double border-black bg-black/[0.03] grain-film h-auto z-40"
         >
           <div className="absolute top-4 left-4 text-[10px] font-black uppercase tracking-widest opacity-30">Archive No. 2026-XJ</div>
           <div className="w-full aspect-[4/5] bg-[#dcd7c9] border-2 border-black relative overflow-hidden flex items-center justify-center shadow-2xl mb-8 group">
