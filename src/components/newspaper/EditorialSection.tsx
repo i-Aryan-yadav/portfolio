@@ -26,7 +26,7 @@ export const EditorialSection = () => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <section className="max-w-7xl mx-auto px-4 py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 border-b-2 border-black">
+    <section id="editorial" className="max-w-7xl mx-auto px-4 py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 border-b-2 border-black scroll-mt-10">
       <div className="lg:col-span-4 flex flex-col items-center justify-center border-4 border-double border-black p-8 bg-black/5 h-max sticky top-8 grain-film">
         <h3 className="text-3xl font-black uppercase tracking-tighter mb-8 border-b-2 border-black/30 pb-4 w-full text-center ink-bleed">
           The Editor's Note
