@@ -18,7 +18,19 @@ export const HeroSection = () => {
         >
           <span className="text-sm font-bold uppercase tracking-widest text-muted-foreground border-b border-black/30 pb-1">Special Edition: Front Page News</span>
           <h2 className="text-5xl md:text-8xl font-black mt-4 leading-[0.9] ink-bleed tracking-tight uppercase">
-            A New Standard <br /> for Modern <br /> <span className="italic font-serif normal-case">Digital Design</span>
+            {["A New Standard", "for Modern", "Digital Design"].map((line, i) => (
+              <motion.span 
+                key={i} 
+                className="block"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.5 + i * 0.2 }}
+              >
+                {line === "Digital Design" ? (
+                  <span className="italic font-serif normal-case">Digital Design</span>
+                ) : line}
+              </motion.span>
+            ))}
           </h2>
         </motion.div>
 
