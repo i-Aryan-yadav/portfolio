@@ -131,7 +131,7 @@ export const HeroSection = ({
         transition={{ duration: 1, delay: 0.5 }}
         className="lg:col-span-4 flex flex-col items-center justify-center relative p-6 border-4 border-double border-black bg-black/5 grain-film"
       >
-        <div className="absolute top-4 left-4 text-xs font-black uppercase tracking-widest opacity-30">Archive No. 1926</div>
+        <div className="absolute top-4 left-4 text-xs font-black uppercase tracking-widest opacity-30">Archive No. 2026</div>
         <div className="w-full aspect-square bg-[#dcd7c9] border-2 border-black relative overflow-hidden flex items-center justify-center shadow-xl">
             <div className="absolute inset-0 bg-black opacity-10 mix-blend-overlay"></div>
             <img 
