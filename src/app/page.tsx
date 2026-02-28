@@ -155,12 +155,12 @@ export default function Home() {
                   <History className="w-16 h-16 opacity-10 animate-spin-slow" />
                </div>
 
-               <div className="space-y-12">
-                  {[
-                    { year: "1926", event: "The Great Refactoring", detail: "A monumental shift in code organization that paved the way for modern microservices." },
-                    { year: "1924", event: "Establishment of the Gazette", detail: "First publication of technical documentation that would become the industry standard." },
-                    { year: "1922", event: "The Digital Renaissance", detail: "A period of intense creativity and the birth of the first truly responsive layouts." }
-                  ].map((item, idx) => (
+                 <div className="space-y-12">
+                    {[
+                      { year: "2024", event: "AI/ML Solutions Developer", detail: "Developed proof-of-concept ML systems focusing on practical deployment, business validation, and optimized data preprocessing pipelines." },
+                      { year: "2023", event: "Hardware Hackathon Winner", detail: "Designed a proximity-based security solution using sensors and cloud integration, securing the top spot in the competition." },
+                      { year: "2022", event: "Team Leadership", detail: "Served as Team President, leading technical initiatives, mentoring members, and organizing large-scale engineering events." }
+                    ].map((item, idx) => (
                     <motion.div 
                       key={idx}
                       initial={{ opacity: 0, x: -50 }}
