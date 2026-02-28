@@ -124,14 +124,14 @@ export const EditorialSection = () => {
                   Direct Dispatch
                 </h4>
                 <div className="space-y-6">
-                   <motion.div whileHover={{ x: 10 }} className="flex flex-col group cursor-pointer border-b border-black/10 pb-2">
-                      <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground group-hover:text-red-900 transition-colors">Electronic Mail</span>
-                      <span className="text-2xl font-black uppercase ink-bleed group-hover:text-red-900 transition-colors">editor@gazette.io</span>
-                   </motion.div>
-                   <motion.div whileHover={{ x: 10 }} className="flex flex-col group cursor-pointer border-b border-black/10 pb-2">
-                      <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground group-hover:text-red-900 transition-colors">Office Location</span>
-                      <span className="text-2xl font-black uppercase ink-bleed group-hover:text-red-900 transition-colors">New York City, NY</span>
-                   </motion.div>
+                     <motion.div whileHover={{ x: 10 }} className="flex flex-col group cursor-pointer border-b border-black/10 pb-2">
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground group-hover:text-red-900 transition-colors">Digital Correspondence</span>
+                        <span className="text-2xl font-black uppercase ink-bleed group-hover:text-red-900 transition-colors truncate">contact@aryanyadav.dev</span>
+                     </motion.div>
+                     <motion.div whileHover={{ x: 10 }} className="flex flex-col group cursor-pointer border-b border-black/10 pb-2">
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground group-hover:text-red-900 transition-colors">Base of Operations</span>
+                        <span className="text-2xl font-black uppercase ink-bleed group-hover:text-red-900 transition-colors">Hyderabad, India</span>
+                     </motion.div>
                 </div>
             </div>
         </div>
