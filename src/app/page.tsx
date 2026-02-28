@@ -29,79 +29,108 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
 
-  const projects = [
-    {
-      title: "The Aether Project",
-      category: "Full-Stack Development",
-      description: "A revolutionary distributed systems experiment that redefined how we think about cloud infrastructure. Featuring low-latency communication and high-availability nodes, this project set a new benchmark for performance in the modern era.",
-      image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800",
-      tags: ["React", "Node.js", "Redis", "Docker"]
-    },
-    {
-      title: "Chronos Engine",
-      category: "Software Engineering",
-      description: "A time-tracking utility built with precision and efficiency in mind. The Chronos Engine allows for granular monitoring of tasks while providing beautiful, historical reports that help teams optimize their workflows.",
-      image: "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&q=80&w=800",
-      tags: ["TypeScript", "Next.js", "PostgreSQL", "D3.js"]
-    },
-    {
-      title: "Lumina UI System",
-      category: "Design Systems",
-      description: "A comprehensive design system focused on clarity and accessibility. Lumina provides a library of modular components that allow developers to build consistent, high-quality user interfaces with unprecedented speed.",
-      image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=800",
-      tags: ["Tailwind", "Storybook", "Figma", "Accessibility"]
-    }
-  ];
+    const projects = [
+      {
+        id: "technology",
+        title: "The Aether Project",
+        category: "Full-Stack Development",
+        description: "A revolutionary distributed systems experiment that redefined how we think about cloud infrastructure. Featuring low-latency communication and high-availability nodes, this project set a new benchmark for performance in the modern era.",
+        image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800",
+        tags: ["React", "Node.js", "Redis", "Docker"]
+      },
+      {
+        id: "projects",
+        title: "Chronos Engine",
+        category: "Software Engineering",
+        description: "A time-tracking utility built with precision and efficiency in mind. The Chronos Engine allows for granular monitoring of tasks while providing beautiful, historical reports that help teams optimize their workflows.",
+        image: "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&q=80&w=800",
+        tags: ["TypeScript", "Next.js", "PostgreSQL", "D3.js"]
+      },
+      {
+        id: "research",
+        title: "Lumina UI System",
+        category: "Design Systems",
+        description: "A comprehensive design system focused on clarity and accessibility. Lumina provides a library of modular components that allow developers to build consistent, high-quality user interfaces with unprecedented speed.",
+        image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=800",
+        tags: ["Tailwind", "Storybook", "Figma", "Accessibility"]
+      }
+    ];
 
-  return (
-    <div className="min-h-screen selection:bg-black selection:text-[#f4f1ea] scroll-smooth">
-      {/* Scroll Progress Bar */}
-      <motion.div 
-        className="fixed top-0 left-0 right-0 h-1 bg-black z-50 origin-left" 
-        style={{ scaleX }} 
-      />
+    const scrollToSection = (id: string) => {
+      const element = document.getElementById(id.toLowerCase());
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
 
-      <div className="max-w-7xl mx-auto md:p-4 lg:p-8">
+    return (
+      <div className="min-h-screen selection:bg-black selection:text-[#f4f1ea] scroll-smooth">
+        {/* Scroll Progress Bar */}
         <motion.div 
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="newspaper-border bg-background p-4 md:p-8 relative overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.1)]"
-        >
-          <NewspaperHeader />
-          
-          <main>
-            <HeroSection />
+          className="fixed top-0 left-0 right-0 h-1 bg-black z-50 origin-left" 
+          style={{ scaleX }} 
+        />
 
-            {/* Category Navigation */}
-            <nav className="max-w-7xl mx-auto px-4 py-8 border-b-2 border-black flex flex-wrap justify-between items-center gap-8 bg-background sticky top-0 z-30 shadow-sm md:shadow-none">
-               <div className="flex gap-8 md:gap-12 overflow-x-auto no-scrollbar pb-2 md:pb-0">
-                  {['Technology', 'Projects', 'Research', 'Archives', 'Editorial'].map((item, idx) => (
-                    <motion.button 
-                      key={item} 
-                      whileHover={{ scale: 1.1, x: 5 }}
-                      className="text-xl font-black uppercase tracking-widest hover:italic transition-all flex items-center gap-2 group whitespace-nowrap ink-bleed"
-                    >
-                       <span className="text-[10px] opacity-30 group-hover:opacity-100 group-hover:text-red-900">{idx + 1}.</span> {item}
-                    </motion.button>
-                  ))}
-               </div>
-               <div className="hidden lg:flex items-center gap-4 text-xs font-black uppercase tracking-[0.2em] border-l-2 border-black pl-8 italic">
-                  <Clock size={16} className="text-red-900" /> Latest Edition: {currentTime}
-               </div>
-            </nav>
+        <div className="max-w-7xl mx-auto md:p-4 lg:p-8 perspective-1000">
+          <motion.div 
+            initial={{ 
+              opacity: 0, 
+              rotateY: -20, 
+              originX: 0,
+              scale: 0.95,
+              z: -100
+            }}
+            animate={{ 
+              opacity: 1, 
+              rotateY: 0,
+              scale: 1,
+              z: 0
+            }}
+            transition={{ 
+              duration: 1.5, 
+              ease: [0.16, 1, 0.3, 1],
+              delay: 0.2
+            }}
+            className="newspaper-border bg-background p-4 md:p-8 relative overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.15)] origin-left"
+          >
+            <NewspaperHeader />
+            
+            <main>
+              <div id="home">
+                <HeroSection />
+              </div>
 
-            {/* Featured Projects Grid */}
-            <section className="max-w-7xl mx-auto border-b-2 border-black">
-               <div className="grid grid-cols-1 md:grid-cols-3">
-                  {projects.map((project, idx) => (
-                    <ProjectCard key={idx} {...project} />
-                  ))}
-               </div>
-            </section>
+              {/* Category Navigation */}
+              <nav className="max-w-7xl mx-auto px-4 py-8 border-b-2 border-black flex flex-wrap justify-between items-center gap-8 bg-background sticky top-0 z-30 shadow-sm md:shadow-none">
+                 <div className="flex gap-8 md:gap-12 overflow-x-auto no-scrollbar pb-2 md:pb-0">
+                    {['Technology', 'Projects', 'Research', 'Archives', 'Editorial'].map((item, idx) => (
+                      <motion.button 
+                        key={item} 
+                        onClick={() => scrollToSection(item)}
+                        whileHover={{ scale: 1.1, x: 5 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="text-xl font-black uppercase tracking-widest hover:italic transition-all flex items-center gap-2 group whitespace-nowrap ink-bleed"
+                      >
+                         <span className="text-[10px] opacity-30 group-hover:opacity-100 group-hover:text-red-900">{idx + 1}.</span> {item}
+                      </motion.button>
+                    ))}
+                 </div>
+                 <div className="hidden lg:flex items-center gap-4 text-xs font-black uppercase tracking-[0.2em] border-l-2 border-black pl-8 italic">
+                    <Clock size={16} className="text-red-900" /> Latest Edition: {currentTime}
+                 </div>
+              </nav>
 
-            {/* Archive / Timeline Section */}
-            <section className="max-w-7xl mx-auto px-4 py-24 border-b-2 border-black relative overflow-hidden">
+              {/* Featured Projects Grid */}
+              <section id="technology" className="max-w-7xl mx-auto border-b-2 border-black scroll-mt-24">
+                 <div className="grid grid-cols-1 md:grid-cols-3">
+                    {projects.map((project, idx) => (
+                      <ProjectCard key={idx} {...project} />
+                    ))}
+                 </div>
+              </section>
+
+              {/* Archive / Timeline Section */}
+              <section id="archives" className="max-w-7xl mx-auto px-4 py-24 border-b-2 border-black relative overflow-hidden scroll-mt-10">
                {/* Decorative background number */}
                <div className="absolute top-10 right-10 text-[20vw] font-black opacity-[0.03] select-none pointer-events-none">
                  1920
