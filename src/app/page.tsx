@@ -97,7 +97,10 @@ export default function Home() {
             
             <main>
               <div id="home">
-                <HeroSection />
+                <HeroSection 
+                  onReadMore={() => scrollToSection('Technology')}
+                  onArchive={() => scrollToSection('Archives')}
+                />
               </div>
 
               {/* Category Navigation */}
