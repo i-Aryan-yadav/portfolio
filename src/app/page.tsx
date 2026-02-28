@@ -133,7 +133,7 @@ export default function Home() {
 
               {/* Featured Projects Grid */}
               <section id="technology" className="max-w-7xl mx-auto border-b-2 border-black scroll-mt-24">
-                 <div id="projects" className="grid grid-cols-1 md:grid-cols-3 scroll-mt-24">
+                 <div id="projects" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 scroll-mt-24">
                     {projects.map((project, idx) => (
                       <ProjectCard key={idx} {...project} />
                     ))}
