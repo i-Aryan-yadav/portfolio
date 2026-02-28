@@ -17,9 +17,18 @@ export default function Home() {
     restDelta: 0.001
   });
 
-  const [currentTime, setCurrentTime] = useState("12:00 EST");
-  
-  useEffect(() => {
+    const [currentTime, setCurrentTime] = useState("12:00 EST");
+    const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+    
+    useEffect(() => {
+      const handleMouseMove = (e: MouseEvent) => {
+        setMousePos({ x: e.clientX, y: e.clientY });
+      };
+      window.addEventListener("mousemove", handleMouseMove);
+      return () => window.removeEventListener("mousemove", handleMouseMove);
+    }, []);
+
+    useEffect(() => {
     const updateTime = () => {
       const now = new Date();
       setCurrentTime(now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false }) + " EST");
