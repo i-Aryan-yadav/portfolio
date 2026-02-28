@@ -14,7 +14,7 @@ export const NewspaperHeader = () => {
     <header className="w-full max-w-7xl mx-auto px-4 py-8 md:py-12 flex flex-col items-center">
       <div className="w-full flex justify-between items-end border-b-2 border-black pb-2 text-sm md:text-base font-medium tracking-tight uppercase">
         <span className="flex-1 text-left hidden md:block">Price: Two Cents</span>
-        <span className="flex-1 text-center font-bold tracking-[0.2em] md:tracking-[0.5em]">The Portfolio Gazette</span>
+          <span className="flex-1 text-center font-bold tracking-[0.2em] md:tracking-[0.5em]">The Aryan Gazette</span>
         <span className="flex-1 text-right hidden md:block">Vol. LXX — No. 34</span>
       </div>
 
