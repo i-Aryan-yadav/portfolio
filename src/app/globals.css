@@ -79,6 +79,10 @@
   --sidebar-ring: #1a1a1a;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -93,6 +97,7 @@
     background-size: auto, 40px 40px, 40px 40px;
     background-position: 0 0, 0 0, 20px 20px;
     position: relative;
+    overflow-x: hidden;
   }
   
   body::before {
