@@ -51,17 +51,17 @@ export const EditorialSection = () => {
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-            <motion.span 
-              animate={{ 
-                scale: isHovered ? 1.1 : 1,
-                rotate: isHovered ? -2 : 0
-              }}
-              className="text-5xl font-serif italic mb-2 ink-bleed text-red-900/80 select-none tracking-tighter"
-              style={{ fontFamily: "'Dancing Script', cursive, serif" }}
-            >
-              Julian Architect
-            </motion.span>
-            <div className="text-xs font-black uppercase tracking-[0.3em] opacity-40 mb-8">Lead Editor & Architect</div>
+              <motion.span 
+                animate={{ 
+                  scale: isHovered ? 1.1 : 1,
+                  rotate: isHovered ? -2 : 0
+                }}
+                className="text-5xl font-serif italic mb-2 ink-bleed text-red-900/80 select-none tracking-tighter"
+                style={{ fontFamily: "'Dancing Script', cursive, serif" }}
+              >
+                Aryan Yadav
+              </motion.span>
+              <div className="text-xs font-black uppercase tracking-[0.3em] opacity-40 mb-8">Data Engineer & AI Developer</div>
             
             <div className="flex gap-6">
                 <motion.a whileHover={{ y: -5, scale: 1.2 }} href="#" className="p-2 border border-black/20 hover:border-black transition-colors"><Github size={20} /></motion.a>
