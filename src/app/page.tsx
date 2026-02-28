@@ -31,28 +31,36 @@ export default function Home() {
 
     const projects = [
       {
-        id: "technology",
-        title: "The Aether Project",
-        category: "Full-Stack Development",
-        description: "A revolutionary distributed systems experiment that redefined how we think about cloud infrastructure. Featuring low-latency communication and high-availability nodes, this project set a new benchmark for performance in the modern era.",
-        image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800",
-        tags: ["React", "Node.js", "Redis", "Docker"]
+        id: "ai-contract",
+        title: "AI Contract Risk Analyzer",
+        category: "Natural Language Processing",
+        description: "An NLP-powered system that automates legal contract review by identifying high-risk clauses and compliance gaps. Processes uploaded contracts, extracts clauses, and generates structured risk reports.",
+        image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800",
+        tags: ["Python", "FastAPI", "NLP", "Streamlit"]
       },
       {
-        id: "projects",
-        title: "Chronos Engine",
-        category: "Software Engineering",
-        description: "A time-tracking utility built with precision and efficiency in mind. The Chronos Engine allows for granular monitoring of tasks while providing beautiful, historical reports that help teams optimize their workflows.",
-        image: "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&q=80&w=800",
-        tags: ["TypeScript", "Next.js", "PostgreSQL", "D3.js"]
+        id: "hr-attrition",
+        title: "HR Attrition Predictor",
+        category: "Machine Learning",
+        description: "A supervised ML pipeline designed to identify patterns in employee behavior and forecast attrition risk for proactive HR decisions, using historical workforce data and predictive modeling.",
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800",
+        tags: ["Scikit-learn", "Pandas", "SQL", "Python"]
       },
       {
-        id: "research",
-        title: "Lumina UI System",
-        category: "Design Systems",
-        description: "A comprehensive design system focused on clarity and accessibility. Lumina provides a library of modular components that allow developers to build consistent, high-quality user interfaces with unprecedented speed.",
-        image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=800",
-        tags: ["Tailwind", "Storybook", "Figma", "Accessibility"]
+        id: "aws-pipeline",
+        title: "AWS Data Pipeline",
+        category: "Data Engineering",
+        description: "A scalable cloud data architecture that extracts, transforms, and loads data using AWS Glue and S3, enabling analytics through Athena-based querying and partitioning.",
+        image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800",
+        tags: ["AWS Glue", "S3", "Athena", "Lambda"]
+      },
+      {
+        id: "aiot-security",
+        title: "Smart AIoT Security",
+        category: "IoT Systems",
+        description: "A proximity-based security solution using sensors and cloud integration to trigger alerts through a mobile interface. Winner of the Hardware Hackathon.",
+        image: "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&q=80&w=800",
+        tags: ["IoT", "Blynk", "C++", "Sensors"]
       }
     ];
 
