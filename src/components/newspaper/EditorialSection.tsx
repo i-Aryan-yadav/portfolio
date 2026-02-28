@@ -104,7 +104,7 @@ export const EditorialSection = () => {
                   Archive Tags
                 </h4>
                 <div className="flex flex-wrap gap-3">
-                    {['React', 'Next.js', 'TypeScript', 'Tailwind', 'Framer Motion', 'Node.js', 'PostgreSQL', 'Docker'].map((tool, idx) => (
+                    {['Python', 'SQL', 'C++', 'PySpark', 'AWS Glue', 'Athena', 'NLP', 'FastAPI', 'Docker', 'Power BI'].map((tool, idx) => (
                         <motion.span 
                           key={tool} 
                           initial={{ opacity: 0, x: -10 }}
