@@ -80,36 +80,53 @@ export default function Home() {
       }
     };
 
-    return (
-      <div className="min-h-screen selection:bg-black selection:text-[#f4f1ea] scroll-smooth">
-        {/* Scroll Progress Bar */}
-        <motion.div 
-          className="fixed top-0 left-0 right-0 h-1 bg-black z-50 origin-left" 
-          style={{ scaleX }} 
-        />
-
-        <div className="max-w-7xl mx-auto md:p-4 lg:p-8 perspective-1000">
+      return (
+        <div className="min-h-screen selection:bg-black selection:text-[#f4f1ea] scroll-smooth overflow-x-hidden cursor-none">
+          {/* Custom Ink Cursor */}
           <motion.div 
-            initial={{ 
-              opacity: 0, 
-              rotateY: -20, 
-              originX: 0,
-              scale: 0.95,
-              z: -100
-            }}
+            className="fixed w-4 h-4 bg-black rounded-full pointer-events-none z-[999] mix-blend-difference hidden md:block"
             animate={{ 
-              opacity: 1, 
-              rotateY: 0,
-              scale: 1,
-              z: 0
+              x: mousePos.x - 8, 
+              y: mousePos.y - 8,
+              scale: [1, 1.5, 1],
+              rotate: [0, 45, 0]
             }}
-            transition={{ 
-              duration: 1.5, 
-              ease: [0.16, 1, 0.3, 1],
-              delay: 0.2
-            }}
-            className="newspaper-border bg-background p-4 md:p-8 relative overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.15)] origin-left"
-          >
+            transition={{ type: "spring", stiffness: 250, damping: 20, mass: 0.5 }}
+          />
+          <motion.div 
+            className="fixed w-8 h-8 border border-black/20 rounded-full pointer-events-none z-[998] hidden md:block"
+            animate={{ x: mousePos.x - 16, y: mousePos.y - 16 }}
+            transition={{ type: "spring", stiffness: 150, damping: 15 }}
+          />
+
+          {/* Scroll Progress Bar */}
+          <motion.div 
+            className="fixed top-0 left-0 right-0 h-1 bg-black z-50 origin-left" 
+            style={{ scaleX }} 
+          />
+
+          <div className="max-w-7xl mx-auto md:p-4 lg:p-8 perspective-1000">
+            <motion.div 
+              initial={{ 
+                opacity: 0, 
+                rotateY: -45, 
+                originX: 0,
+                scale: 0.8,
+                z: -500
+              }}
+              animate={{ 
+                opacity: 1, 
+                rotateY: 0,
+                scale: 1,
+                z: 0
+              }}
+              transition={{ 
+                duration: 2, 
+                ease: [0.16, 1, 0.3, 1],
+                delay: 0.2
+              }}
+              className="newspaper-border bg-background p-4 md:p-8 relative overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.15)] origin-left"
+            >
             <NewspaperHeader />
             
             <main>
