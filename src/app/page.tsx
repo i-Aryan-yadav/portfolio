@@ -17,7 +17,7 @@ export default function Home() {
     restDelta: 0.001
   });
 
-    const [currentTime, setCurrentTime] = useState("12:00 EST");
+    const [currentTime, setCurrentTime] = useState("");
     const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
     
     useEffect(() => {
