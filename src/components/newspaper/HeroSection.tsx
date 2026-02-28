@@ -60,6 +60,13 @@ export const HeroSection = ({
         image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&q=80&w=800",
         quote: "Intelligence is not the ability to store information, but to find it when needed, and to process it with purpose.",
         plate: "Plate No. 45-C"
+      },
+      {
+        id: "2026-ZL",
+        title: "Archive No. 2026-ZL",
+        image: "https://images.unsplash.com/photo-1507146482235-429930f73600?auto=format&fit=crop&q=80&w=800",
+        quote: "Data is the new oil, but only when refined through the lens of intelligence does it truly power the machines of progress.",
+        plate: "Plate No. 46-D"
       }
     ];
 
