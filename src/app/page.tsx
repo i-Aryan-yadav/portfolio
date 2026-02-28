@@ -81,7 +81,7 @@ export default function Home() {
     };
 
       return (
-        <div className="min-h-screen selection:bg-black selection:text-[#f4f1ea] scroll-smooth overflow-x-hidden cursor-none">
+        <div className="min-h-screen selection:bg-black selection:text-[#f4f1ea] scroll-smooth overflow-x-hidden md:cursor-none">
           {/* Custom Ink Cursor */}
           <motion.div 
             className="fixed w-4 h-4 bg-black rounded-full pointer-events-none z-[999] mix-blend-difference hidden md:block"
@@ -110,13 +110,13 @@ export default function Home() {
             style={{ scaleX }} 
           />
 
-          <div className="max-w-7xl mx-auto md:p-4 lg:p-8 perspective-1000">
+          <div className="max-w-7xl mx-auto p-4 md:p-8 lg:p-12 perspective-1000">
             <motion.div 
               initial={{ 
                 opacity: 0, 
-                rotateY: -45, 
+                rotateY: -30, 
                 originX: 0,
-                scale: 0.8,
+                scale: 0.9,
                 z: -500
               }}
               animate={{ 
@@ -126,11 +126,11 @@ export default function Home() {
                 z: 0
               }}
               transition={{ 
-                duration: 2, 
+                duration: 1.5, 
                 ease: [0.16, 1, 0.3, 1],
                 delay: 0.2
               }}
-              className="newspaper-border bg-background p-4 md:p-8 relative overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.15)] origin-left"
+              className="newspaper-border bg-background p-4 md:p-8 lg:p-16 relative overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.15)] origin-left"
             >
             <NewspaperHeader />
             
@@ -143,15 +143,15 @@ export default function Home() {
               </div>
 
               {/* Category Navigation */}
-              <nav className="max-w-7xl mx-auto px-4 py-8 border-b-2 border-black flex flex-wrap justify-between items-center gap-8 bg-background sticky top-0 z-30 shadow-sm md:shadow-none">
-                 <div className="flex gap-8 md:gap-12 overflow-x-auto no-scrollbar pb-2 md:pb-0">
+              <nav className="max-w-7xl mx-auto px-4 py-8 border-b-2 border-black flex flex-wrap justify-center md:justify-between items-center gap-8 bg-background sticky top-0 z-30 shadow-sm md:shadow-none">
+                 <div className="flex gap-8 md:gap-12 overflow-x-auto no-scrollbar pb-2 md:pb-0 w-full justify-start md:justify-center lg:justify-start lg:w-auto">
                     {['Technology', 'Projects', 'Research', 'Archives', 'Editorial'].map((item, idx) => (
                       <motion.button 
                         key={item} 
                         onClick={() => scrollToSection(item)}
                         whileHover={{ scale: 1.1, x: 5 }}
                         whileTap={{ scale: 0.95 }}
-                        className="text-xl font-black uppercase tracking-widest hover:italic transition-all flex items-center gap-2 group whitespace-nowrap ink-bleed"
+                        className="text-lg md:text-xl font-black uppercase tracking-widest hover:italic transition-all flex items-center gap-2 group whitespace-nowrap ink-bleed"
                       >
                          <span className="text-[10px] opacity-30 group-hover:opacity-100 group-hover:text-red-900">{idx + 1}.</span> {item}
                       </motion.button>
@@ -164,7 +164,7 @@ export default function Home() {
 
               {/* Featured Projects Grid */}
               <section id="technology" className="max-w-7xl mx-auto border-b-2 border-black scroll-mt-24">
-                 <div id="projects" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 scroll-mt-24">
+                 <div id="projects" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 scroll-mt-24">
                     {projects.map((project, idx) => (
                       <ProjectCard key={idx} {...project} />
                     ))}
@@ -172,18 +172,18 @@ export default function Home() {
               </section>
 
               {/* Archive / Timeline Section */}
-              <section id="archives" className="max-w-7xl mx-auto px-4 py-24 border-b-2 border-black relative overflow-hidden scroll-mt-10">
+              <section id="archives" className="max-w-7xl mx-auto px-4 py-24 md:py-32 border-b-2 border-black relative overflow-hidden scroll-mt-10">
                  <div id="research" className="scroll-mt-10"></div>
                  {/* Decorative background number */}
                  <div className="absolute top-10 right-10 text-[20vw] font-black opacity-[0.03] select-none pointer-events-none">
                    2026
                  </div>
 
-               <div className="flex justify-between items-end border-b-2 border-black pb-6 mb-16">
-                  <h2 className="text-5xl md:text-8xl font-black uppercase ink-bleed leading-[0.8] tracking-tighter">
+               <div className="flex flex-col md:flex-row justify-between items-start md:items-end border-b-2 border-black pb-6 mb-16 gap-6">
+                  <h2 className="text-5xl md:text-8xl lg:text-9xl font-black uppercase ink-bleed leading-[0.8] tracking-tighter">
                     Historical <br /> <span className="italic font-serif normal-case lowercase first-letter:uppercase">archives</span>
                   </h2>
-                  <History className="w-16 h-16 opacity-10 animate-spin-slow" />
+                  <History className="w-12 h-12 md:w-16 md:h-16 opacity-10 animate-spin-slow" />
                </div>
 
                  <div className="space-y-12">
@@ -222,7 +222,7 @@ export default function Home() {
             <SubscriptionSection />
           </main>
 
-          <footer className="max-w-7xl mx-auto px-4 py-16 flex flex-col md:flex-row justify-between items-center gap-12 text-[10px] font-black uppercase tracking-[0.4em]">
+          <footer className="max-w-7xl mx-auto px-4 py-20 flex flex-col md:flex-row justify-between items-center gap-12 text-[10px] font-black uppercase tracking-[0.4em]">
              <div className="flex items-center gap-8">
                 <motion.span whileHover={{ scale: 1.1, color: "#991b1b" }} className="cursor-pointer flex items-center gap-2"><LayoutGrid size={14} /> Navigation</motion.span>
                 <motion.span whileHover={{ scale: 1.1, color: "#991b1b" }} className="cursor-pointer flex items-center gap-2"><FileText size={14} /> Sitemap</motion.span>
